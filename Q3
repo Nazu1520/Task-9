@@ -1,0 +1,22 @@
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+ 
+public class Wikipedia {
+    public static void main(String[] args) {
+        WebDriver driver = new ChromeDriver();
+        driver.manage().window().maximize();
+        driver.get("https://www.wikipedia.org/");
+        
+        driver.findElement(By.id("searchInput")).sendKeys("Artificial Intelligence");
+        driver.findElement(By.xpath("//button[@type='submit']")).click();
+        
+        WebElement historySection = driver.findElement(By.id("History"));
+        System.out.println("Section Title: " + historySection.getText());
+        
+       driver.quit();
+    }
+}
+ 
+ 
